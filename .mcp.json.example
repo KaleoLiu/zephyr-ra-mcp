@@ -1,0 +1,23 @@
+{
+  "_comment": [
+    "Project-scoped MCP server config for Claude Code. Copy to .mcp.json and",
+    "edit the paths -- the real file is gitignored, because these are facts",
+    "about one machine and shipping them would hand every reader paths that",
+    "are wrong for them.",
+    "",
+    "`command` can be the console script from `pip install -e .`, or just",
+    "python with args ['-m', 'zephyr_ra_mcp.server'].",
+    "ZEPHYR_RA_PROJECT is where .zephyr-ra-mcp/session.json is kept.",
+    "Set ZEPHYR_RA_MOCK=1 to run with no hardware attached."
+  ],
+  "mcpServers": {
+    "zephyr-ra": {
+      "command": "python",
+      "args": ["-m", "zephyr_ra_mcp.server"],
+      "env": {
+        "ZEPHYR_RA_PROJECT": "/path/to/your/zephyr/app",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

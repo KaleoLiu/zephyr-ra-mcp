@@ -1,0 +1,55 @@
+{
+  "note": "halted while idle: arch_cpu_idle -> idle -> z_thread_entry",
+  "elf_build_id": "8a637879f38f61b7",
+  "regs": {
+    "R0": 536881608,
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 16,
+    "R5": 51013,
+    "R6": 536881608,
+    "R7": 0,
+    "R8": 0,
+    "R9": 8,
+    "R10": 0,
+    "R11": 0,
+    "R12": 2863311530,
+    "SP": 536893416,
+    "LR": 51033,
+    "PC": 48822,
+    "XPSR": 1090519040,
+    "MSP": 536893128,
+    "PSP": 536893416,
+    "CONTROL": 0
+  },
+  "mem": {
+    "0x200057E8": 536893432,
+    "0x200057EC": 18119,
+    "0x200057F0": 0
+  },
+  "expected_frames": [
+    {
+      "pc": "0x0000BEB6",
+      "function": "arch_cpu_idle",
+      "file": "cmsis_gcc.h",
+      "line": 803,
+      "via": "regs"
+    },
+    {
+      "pc": "0x0000C758",
+      "function": "idle",
+      "file": "kernel.h",
+      "line": 7141,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x000046C6",
+      "function": "z_thread_entry",
+      "file": "thread_entry.c",
+      "line": 60,
+      "via": "cfi"
+    }
+  ],
+  "expected_stopped_contains": "the CFI at 0x000046C6 says the return ad"
+}

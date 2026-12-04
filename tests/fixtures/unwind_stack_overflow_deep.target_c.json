@@ -1,0 +1,53 @@
+{
+  "note": "stack overflow through 16 distinct frames",
+  "elf_build_id": "8a637879f38f61b7",
+  "regs": {
+    "R0": 536882792,
+    "R1": 536883490,
+    "R2": 3,
+    "R3": 1997,
+    "R4": 2,
+    "R5": 1,
+    "R6": 59472,
+    "R7": 536890180,
+    "R8": 4294967293,
+    "R9": 56612,
+    "R10": 1,
+    "R11": 0,
+    "R12": 22,
+    "SP": 536893128,
+    "LR": 4294967293,
+    "PC": 20156,
+    "XPSR": 553648134,
+    "MSP": 536893128,
+    "PSP": 536888520,
+    "CONTROL": 0
+  },
+  "mem": {
+    "0x200044C8": 2863311530,
+    "0x200044CC": 2863311530,
+    "0x200044D0": 40294,
+    "0x200044D4": 553648128,
+    "0x200044D8": 2,
+    "0x200044DC": 40341,
+    "0x200044E0": 2863311362,
+    "0x200044E4": 2863311530
+  },
+  "expected_frames": [
+    {
+      "pc": "0x00004EBC",
+      "function": "z_arm_bus_fault",
+      "file": "fault_s.S",
+      "line": 80,
+      "via": "regs"
+    },
+    {
+      "pc": "0xAAAAAA02",
+      "function": null,
+      "file": null,
+      "line": null,
+      "via": "exception"
+    }
+  ],
+  "expected_stopped_contains": "0xAAAAAA02 is not within any known funct"
+}

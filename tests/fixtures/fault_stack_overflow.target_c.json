@@ -1,0 +1,14 @@
+{
+  "cfsr": "0x00100000",
+  "hfsr": "0x00000000",
+  "mmfar": "0x2000450C",
+  "bfar": "0x2000450C",
+  "active_bits": [
+    {
+      "name": "STKOF",
+      "category": "UsageFault",
+      "meaning": "Stack overflow: SP crossed MSPLIM/PSPLIM and the hardware stopped it"
+    }
+  ],
+  "likely_cause": "Stack overflow: SP crossed the stack limit register (Armv8-M's MSPLIM/PSPLIM) and the hardware stopped it right at the crossing. **This fires one step earlier than v7-M's MSTKERR** -- the error is raised before any stacking happens, so the stack itself was not corrupted, but the PC in the exception frame is still not trustworthy. Next step: `kernel stacks` to see which thread's high-water mark is pressed up against its limit, then raise that thread's stack size; recursion and large local variables are the usual sources."
+}

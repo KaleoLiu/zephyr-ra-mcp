@@ -1,0 +1,115 @@
+{
+  "note": "null deref: cmd_crash_null should show up past the exception boundary",
+  "elf_build_id": "8a637879f38f61b7",
+  "regs": {
+    "R0": 536882792,
+    "R1": 536883490,
+    "R2": 1,
+    "R3": 0,
+    "R4": 55392,
+    "R5": 1,
+    "R6": 59386,
+    "R7": 536890180,
+    "R8": 4294967293,
+    "R9": 56552,
+    "R10": 1,
+    "R11": 0,
+    "R12": 78,
+    "SP": 536893128,
+    "LR": 4294967293,
+    "PC": 20156,
+    "XPSR": 1627389956,
+    "MSP": 536893128,
+    "PSP": 536890064,
+    "CONTROL": 0
+  },
+  "mem": {
+    "0x20004AD0": 536882792,
+    "0x20004AD4": 536883490,
+    "0x20004AD8": 1,
+    "0x20004ADC": 0,
+    "0x20004AE0": 78,
+    "0x20004AE4": 1987,
+    "0x20004AE8": 1988,
+    "0x20004AEC": 1627389952,
+    "0x20004AF0": 1977,
+    "0x20004AF4": 12435,
+    "0x20004B94": 55392,
+    "0x20004B98": 536882132,
+    "0x20004B9C": 0,
+    "0x20004BA0": 4294967295,
+    "0x20004BA4": 0,
+    "0x20004BA8": 8,
+    "0x20004BAC": 0,
+    "0x20004BB0": 0,
+    "0x20004BB4": 13117,
+    "0x20004C6C": 55392,
+    "0x20004C70": 14777,
+    "0x20004C74": 4294967295,
+    "0x20004C78": 4294967295,
+    "0x20004C7C": 0,
+    "0x20004C80": 8,
+    "0x20004C84": 0,
+    "0x20004C88": 0,
+    "0x20004C8C": 45079,
+    "0x20004C90": 55392,
+    "0x20004C94": 14839,
+    "0x20004CA0": 536890552,
+    "0x20004CA4": 55392,
+    "0x20004CA8": 0,
+    "0x20004CAC": 18119,
+    "0x20004CB0": 0
+  },
+  "expected_frames": [
+    {
+      "pc": "0x00004EBC",
+      "function": "z_arm_bus_fault",
+      "file": "fault_s.S",
+      "line": 80,
+      "via": "regs"
+    },
+    {
+      "pc": "0x000007C4",
+      "function": "cmd_crash_null",
+      "file": "main.c",
+      "line": 84,
+      "via": "exception"
+    },
+    {
+      "pc": "0x00003092",
+      "function": "execute",
+      "file": "shell.c",
+      "line": 983,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x0000333C",
+      "function": "state_collect",
+      "file": "shell.c",
+      "line": 1526,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x0000B016",
+      "function": "shell_process",
+      "file": "shell.c",
+      "line": 2021,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x000039F6",
+      "function": "shell_thread",
+      "file": "shell.c",
+      "line": 1859,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x000046C6",
+      "function": "z_thread_entry",
+      "file": "thread_entry.c",
+      "line": 60,
+      "via": "cfi"
+    }
+  ],
+  "expected_stopped_contains": "the CFI at 0x000046C6 says the return ad"
+}

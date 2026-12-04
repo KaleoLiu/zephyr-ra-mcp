@@ -1,0 +1,38 @@
+{
+  "_comment": [
+    "Copy to tests/local_config.json and edit. That file is gitignored:",
+    "paths, part numbers and measured per-board values are facts about one",
+    "desk, not about this project. Environment variables win over this file.",
+    "Without it every path-dependent test skips, naming what is missing.",
+    "'profiles' keys are Zephyr board names (what `west build -b` takes);",
+    "'label' is the neutral name that board's fixtures are filed under.",
+    "Leave a profile value out entirely until you have measured it -- the",
+    "test will skip and say so, which beats passing on another chip's number."
+  ],
+  "test": {
+    "elf": "C:/path/to/build/zephyr/zephyr.elf",
+    "build_dir": "C:/path/to/build",
+    "app": "C:/path/to/your/app",
+    "svd": "svd/<your-part>.svd",
+    "device": "<J-Link device name>",
+    "board": "<zephyr board name>"
+  },
+  "specimen": {
+    "elf": "C:/path/to/build/zephyr/zephyr.elf",
+    "build_dir": "C:/path/to/build",
+    "app": "C:/path/to/your/app",
+    "svd": "svd/<your-part>.svd",
+    "device": "<J-Link device name>"
+  },
+  "profiles": {
+    "<zephyr board name>": {
+      "label": "target_a",
+      "core": "Cortex-M4",
+      "breakpoints": 0,
+      "watchpoints": 0,
+      "sysclock": 0,
+      "i2c_peripheral": "IIC0",
+      "led_pin": 0
+    }
+  }
+}

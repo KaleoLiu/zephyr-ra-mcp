@@ -1,0 +1,13 @@
+# Store as LF in the repo and check out as LF, always. On Windows git converts
+# to CRLF on checkout by default, and this repo holds Python, Markdown and JSON
+# fixtures that get compared line by line -- line endings drifting with the
+# platform only manufactures fake diffs.
+#
+# A related thing that lives outside this repo: west patch computes its sha256
+# by reading the file as UTF-8 text, normalising the line endings and encoding
+# back to UTF-8 -- it is not the raw hash of the file (PROJECT_PLAN §8.10).
+* text=auto eol=lf
+
+# SVD is XML, but it is large and a vendor artifact -- keep git's line-ending
+# normalisation away from it.
+*.svd binary

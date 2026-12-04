@@ -1,0 +1,62 @@
+{
+  "note": "stack overflow: MSTKERR, the exception frame is garbage",
+  "elf_build_id": "a48a4fdbb034cc1d",
+  "regs": {
+    "R0": 26,
+    "R1": 2,
+    "R2": 1,
+    "R3": 536747664,
+    "R4": 25,
+    "R5": 1,
+    "R6": 175105,
+    "R7": 536786812,
+    "R8": 4294967293,
+    "R9": 166748,
+    "R10": 1,
+    "R11": 0,
+    "R12": 22,
+    "SP": 536795520,
+    "LR": 4294967293,
+    "PC": 29576,
+    "XPSR": 16777220,
+    "MSP": 536795520,
+    "PSP": 536783032,
+    "CONTROL": 0
+  },
+  "mem": {
+    "0x1FFEA8B8": 212236,
+    "0x1FFEA8BC": 0,
+    "0x1FFEA8C0": 3,
+    "0x1FFEA8C4": 179613,
+    "0x1FFEA8C8": 212,
+    "0x1FFEA8CC": 0,
+    "0x1FFEA8D0": 6336,
+    "0x1FFEA8D4": 536761324,
+    "0x1FFEB7C8": 0,
+    "0x1FFEB7CC": 164616,
+    "0x1FFEB7D0": 536770784,
+    "0x1FFEB7D4": 0,
+    "0x1FFEB7D8": 4294967295,
+    "0x1FFEB7DC": 0,
+    "0x1FFEB7E0": 8,
+    "0x1FFEB7E4": 0,
+    "0x1FFEB7E8": 0
+  },
+  "expected_frames": [
+    {
+      "pc": "0x00007388",
+      "function": "z_arm_bus_fault",
+      "file": "fault_s.S",
+      "line": 80,
+      "via": "regs"
+    },
+    {
+      "pc": "0x000018C0",
+      "function": "tcp_recv",
+      "file": "tcp.c",
+      "line": 541,
+      "via": "exception"
+    }
+  ],
+  "expected_stopped_contains": "return address is 0 -- top of the call c"
+}

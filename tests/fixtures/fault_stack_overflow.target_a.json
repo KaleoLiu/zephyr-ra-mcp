@@ -1,0 +1,24 @@
+{
+  "cfsr": "0x00000092",
+  "hfsr": "0x00000000",
+  "mmfar": "0x1FFEA8D8",
+  "bfar": "0x1FFEA8D8",
+  "active_bits": [
+    {
+      "name": "DACCVIOL",
+      "category": "MemManage",
+      "meaning": "Data access violated an MPU rule"
+    },
+    {
+      "name": "MSTKERR",
+      "category": "MemManage",
+      "meaning": "Stacking on exception entry failed (usually a stack overflow)"
+    },
+    {
+      "name": "MMARVALID",
+      "category": "MemManage",
+      "meaning": "MMFAR holds a valid address"
+    }
+  ],
+  "likely_cause": "Stacking failed on exception entry -- most commonly a thread stack overflow. Turn on CONFIG_HW_STACK_PROTECTION and check the high-water marks with the shell's `kernel stacks`."
+}

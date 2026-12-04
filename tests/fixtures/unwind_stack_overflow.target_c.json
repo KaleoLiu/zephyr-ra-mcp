@@ -1,0 +1,214 @@
+{
+  "note": "stack overflow: stacking failed (MSTKERR on v7-M, STKOF on Armv8-M); the exception frame may or may not be readable",
+  "elf_build_id": "8a637879f38f61b7",
+  "regs": {
+    "R0": 11,
+    "R1": 536883490,
+    "R2": 1,
+    "R3": 536875208,
+    "R4": 10,
+    "R5": 1,
+    "R6": 59440,
+    "R7": 536890180,
+    "R8": 4294967293,
+    "R9": 56592,
+    "R10": 1,
+    "R11": 0,
+    "R12": 22,
+    "SP": 536893128,
+    "LR": 4294967293,
+    "PC": 20156,
+    "XPSR": 16777222,
+    "MSP": 536893128,
+    "PSP": 536888568,
+    "CONTROL": 0
+  },
+  "mem": {
+    "0x200044F8": 11,
+    "0x200044FC": 536883490,
+    "0x20004500": 1,
+    "0x20004504": 536875208,
+    "0x20004508": 22,
+    "0x2000450C": 1665,
+    "0x20004510": 1652,
+    "0x20004514": 16777216,
+    "0x20004518": 10,
+    "0x2000451C": 1665,
+    "0x200045A0": 9,
+    "0x200045A4": 1665,
+    "0x20004628": 8,
+    "0x2000462C": 1665,
+    "0x200046B0": 7,
+    "0x200046B4": 1665,
+    "0x20004738": 6,
+    "0x2000473C": 1665,
+    "0x200047C0": 5,
+    "0x200047C4": 1665,
+    "0x20004848": 4,
+    "0x2000484C": 1665,
+    "0x200048D0": 3,
+    "0x200048D4": 1665,
+    "0x20004958": 2,
+    "0x2000495C": 1665,
+    "0x200049E0": 1,
+    "0x200049E4": 1665,
+    "0x20004A68": 0,
+    "0x20004A6C": 1665,
+    "0x20004AF0": 55392,
+    "0x20004AF4": 12435,
+    "0x20004B94": 55392,
+    "0x20004B98": 536882132,
+    "0x20004B9C": 0,
+    "0x20004BA0": 4294967295,
+    "0x20004BA4": 0,
+    "0x20004BA8": 8,
+    "0x20004BAC": 0,
+    "0x20004BB0": 0,
+    "0x20004BB4": 13117,
+    "0x20004C6C": 55392,
+    "0x20004C70": 14777,
+    "0x20004C74": 4294967295,
+    "0x20004C78": 4294967295,
+    "0x20004C7C": 0,
+    "0x20004C80": 8,
+    "0x20004C84": 0,
+    "0x20004C88": 0,
+    "0x20004C8C": 45079,
+    "0x20004C90": 55392,
+    "0x20004C94": 14839,
+    "0x20004CA0": 536890552,
+    "0x20004CA4": 55392,
+    "0x20004CA8": 0,
+    "0x20004CAC": 18119,
+    "0x20004CB0": 0
+  },
+  "expected_frames": [
+    {
+      "pc": "0x00004EBC",
+      "function": "z_arm_bus_fault",
+      "file": "fault_s.S",
+      "line": 80,
+      "via": "regs"
+    },
+    {
+      "pc": "0x00000674",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 176,
+      "via": "exception"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00000680",
+      "function": "recurse",
+      "file": "main.c",
+      "line": 180,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x00003092",
+      "function": "execute",
+      "file": "shell.c",
+      "line": 983,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x0000333C",
+      "function": "state_collect",
+      "file": "shell.c",
+      "line": 1526,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x0000B016",
+      "function": "shell_process",
+      "file": "shell.c",
+      "line": 2021,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x000039F6",
+      "function": "shell_thread",
+      "file": "shell.c",
+      "line": 1859,
+      "via": "cfi"
+    },
+    {
+      "pc": "0x000046C6",
+      "function": "z_thread_entry",
+      "file": "thread_entry.c",
+      "line": 60,
+      "via": "cfi"
+    }
+  ],
+  "expected_stopped_contains": "the CFI at 0x000046C6 says the return ad"
+}

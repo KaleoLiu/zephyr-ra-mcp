@@ -1,0 +1,51 @@
+[project]
+name = "zephyr-ra-mcp"
+version = "0.1.0"
+description = "MCP server for debugging Zephyr firmware on Renesas RA via J-Link"
+# Without this the built distribution carries no long description, so a
+# package page renders blank -- the sdist ships README.md either way.
+readme = "README.md"
+# SPDX expression (PEP 639); needs setuptools>=77, hence the build floor below.
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    # The upper bound is load-bearing, but NOT because of the SDK: verified
+    # against the mcp 2.1.1 wheel, `mcp.server.lowlevel.Server` still exists
+    # and the port is mechanical (decorators -> on_list_tools=/on_call_tool=).
+    # The blocker is spec revision 2026-07-28, whose tools page says the tool
+    # set "MUST NOT vary per-connection or as a side effect of other requests
+    # on the connection" -- which is D3's dynamic gating, described and
+    # forbidden. Upgrading the library alone buys nothing; adopting that
+    # revision is a redesign. See CLAUDE.md.
+    #
+    # The floor is the current 1.x maintenance head. A floor of 1.0 let a
+    # resolver land two years back, including on versions predating the
+    # `validate_input=` keyword that call_tool() passes unconditionally.
+    "mcp>=1.29.1,<2",
+    "pylink-square>=1.2.0",
+    "pyelftools>=0.31",
+]
+
+[project.optional-dependencies]
+svd = ["cmsis-svd>=0.4"]
+# pytest-asyncio is deliberately absent: the tests only ever need to "run one
+# coroutine to completion", which run() in tests/support.py does in two lines.
+# An extra dependency would buy nothing.
+test = ["pytest>=8"]
+
+[project.scripts]
+zephyr-ra-mcp = "zephyr_ra_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# tests/support.py must be importable from both tests/ and tests/hw/
+pythonpath = ["tests"]
+markers = [
+    "hw: needs a board attached (skipped by default; set ZEPHYR_RA_HW=1)",
+    "slow: builds or flashes; tens of seconds at minimum",
+]

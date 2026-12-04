@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Cross-call stage progress and the attempts log. **This must stay ignored**
+# -- otherwise "the tools suddenly multiplied" travels with a clone, and stage
+# progress means "facts established on this particular board, by hand". That is
+# not something you inherit.
+.zephyr-ra-mcp/
+
+# Renesas vendor file (5 MB). Deliberately untracked: the redistribution terms
+# have not been confirmed, and once it is in git history only a history rewrite
+# takes it back out. PROJECT_PLAN §12 says how to obtain it; point at it with
+# connect(svd_path=...) -- it does not need to live in the repo.
+svd/*.svd
+
+# This machine's test paths, part numbers and measured per-board profiles.
+# **Deliberately not tracked.** A checked-in default that names somebody
+# else's chip is the failure this suite exists to catch: a plausible value
+# from the wrong part passes for the wrong reason. Copy
+# tests/local_config.example.json and fill in your own.
+tests/local_config.json
+# ...and the per-board copies kept beside it while swapping targets.
+tests/local_config.json.*
+
+# This machine's MCP client config -- absolute paths that are wrong on any
+# other machine. Copy .mcp.json.example and edit it.
+.mcp.json
